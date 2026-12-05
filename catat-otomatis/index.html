@@ -4,332 +4,379 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pre-order Catat Otomatis</title>
+<meta name="description" content="Tutorial nyatet pengeluaran otomatis pakai AI. Nggak install app baru, nggak perlu n8n, non IT bisa. Early bird Rp49.000, bayar pas udah jadi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Berhenti nyatet pengeluaran manual">
+<meta property="og:description" content="Pengeluaran kecatat otomatis tiap hari. Early bird Rp49.000, bayar pas udah jadi, garansi 7 hari.">
+<meta property="og:image" content="https://arifaizin.github.io/catat-otomatis/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00a86b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-/* VOICE everyday, personal, casual voice; a friendly direct-response offer, honest scarcity only
-   IDEA a budgeting app: green header field, and the offer printed as a shop receipt (struk)
-   PICTURE the real phone screenshots in a row of phone frames, right under the title
-   COLOUR app-green field, white paper, near-black ink, tag-yellow accent; night = deep green
-   TYPE Plus Jakarta Sans 800 + 400/600; IBM Plex Mono only on the receipt
-   LAYOUT laptop: title + offer box on top, screenshots full width beneath; phone: title, screenshots, offer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08140f);--ink:light-dark(#10201a,#e8f2ed);--soft:light-dark(#4a5a53,#a9bdb4);--green:light-dark(#00a86b,#0c7a51);--deep:light-dark(#007a4e,#3fd49a);--yel:#ffd36a;--card:light-dark(#f2f8f5,#11221a);--line:light-dark(#d5e4dc,#24392f);--paper:light-dark(#fffdf7,#16271f);--warn:light-dark(#fff4d6,#2a2412)}
+/* VOICE everyday, honest direct-response; clean product-launch page in the manner of eksis.io
+   IDEA the app itself on a white desk: real phone screenshots as the product mockups, status badges like app toasts
+   PICTURE hero stage: the daily-recap phone on a pale green stage with floating status badges
+   COLOUR white ground, ink #0f1f18, brand green #00a86b, pale green wash; night = deep green-black
+   TYPE Plus Jakarta Sans 800 / 600 / 400; headlines end with a period
+   LAYOUT sticky slim nav; centred hero text over a wide stage; alternating feature rows; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1510);--ink:light-dark(#0f1f18,#e9f3ee);--soft:light-dark(#52625a,#a7bab1);--green:#00a86b;--gdeep:light-dark(#007a4e,#43d39b);--wash:light-dark(#eaf7f0,#11251b);--line:light-dark(#e2ebe6,#21352b);--card:light-dark(#ffffff,#102019);--mute:light-dark(#f4f6f5,#14201a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.4vw,40px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--yel);color:#10201a;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.05)}.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wa-ic{width:22px;height:22px;flex:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:14px 0 0}
+.eyebrow{display:inline-block;color:var(--gdeep);font-weight:800;font-size:15px;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid var(--green);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--green) 30%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gdeep);outline-offset:3px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</defs></svg>
 
 <style>
-.hero{background:var(--green);color:#fff}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"t o" "g g";gap:28px 48px;align-items:end}
-.ttl{grid-area:t}.offer{grid-area:o}.gal{grid-area:g}
-.by{font-weight:600;margin:0 0 14px;opacity:.92}
-.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
-.sub{font-size:17px;max-width:62ch;margin:16px 0 18px;color:#f1fff8}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
-.chips li::before{content:"✓ ";color:var(--yel)}
-.offer{background:#fff;color:#10201a;border-radius:20px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
-.offer p{margin:0}
-.olab{font-weight:600;color:#4a5a53}
-.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
-.price b{font-size:clamp(36px,4.4vw,48px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.price s{color:#6b7a73;font-size:18px;white-space:nowrap}
-.onote{font-size:15px;color:#33443c;margin-bottom:12px!important}
-.dlbox{background:#fff4d6;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;color:#5a4300;margin-bottom:14px!important}
-.offer .btn{width:100%;background:var(--green);color:#fff}
-:root[data-theme=dark] .offer .btn{background:#00a86b}
-.guar{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:#33443c;margin-top:10px!important}
-.guar svg{width:18px;height:18px;flex:none;stroke:#007a4e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "o"}}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center}
+.mark .ic{width:19px;height:19px}
+.nr{display:flex;align-items:center;gap:14px}
+.nprice{font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap}
+.nprice b{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:600px){.nprice{display:none}}
 </style>
-<header class="band hero">
-  <div class="wrap hgrid">
-    <div class="ttl">
-      <p class="by">Krearive · pre-order tutorial</p>
-      <h1>Berhenti nyatet pengeluaran manual. Sekarang kecatat otomatis tiap hari.</h1>
-      <p class="sub">Tiap transaksi kerekap sendiri dan langsung masuk ke aplikasi pencatatanmu. Yang catatannya nggak lengkap otomatis disisihkan, jadi kamu cukup cek yang itu aja. Paling 1 menit. Wuenak poll 😌</p>
-      <ul class="chips">
-        <li>Nggak install app baru</li>
-        <li>Nggak perlu n8n</li>
-        <li>Tools-nya gratis</li>
-        <li>Non IT bisa</li>
-      </ul>
-    </div>
+<nav class="nav" aria-label="Navigasi">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-receipt"/></svg></span>Krearive</a>
+    <div class="nr"><span class="nprice">Early bird <b>Rp49.000</b></span><a class="btn wa" href="#" target="_blank" rel="noopener">Amankan harga</a></div>
+  </div>
+</nav>
 
-    <style>
-    .gal{position:relative}
-    .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-    .shot{flex:0 0 min(262px,72vw);scroll-snap-align:start;margin:0}
-    .frame{background:#fff;border-radius:24px;padding:8px;border:3px solid #10201a;box-shadow:0 8px 0 rgba(0,0,0,.14)}
-    .frame img{display:block;width:100%;height:410px;object-fit:contain;object-position:top;border-radius:16px;background:#fff}
-    .shot figcaption{margin-top:12px;font-size:15px;line-height:1.4;color:#f1fff8}
-    .shot figcaption b{display:block;color:#fff;font-size:16px}
-    .gnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:4px}
-    .gnav small{font-size:14px;opacity:.9}
-    .gnav span{display:flex;gap:8px}
-    .gnav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
-    @media(min-width:1160px){.gnav span{display:none}}
-    </style>
-    <div class="gal" aria-label="Screenshot hasil">
-      <div class="shots" id="shots" tabindex="0">
-        <figure class="shot"><div class="frame"><img src="img/rekap-harian.jpg" alt="Tabel pengeluaran yang berhasil dicatat AI, total Rp140.000" width="720" height="974"></div>
-          <figcaption><b>Rekap harian dari AI</b>Transaksi seharian langsung kecatat dan ketotal.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="img/app-records.jpg" alt="Daftar transaksi di aplikasi pencatat keuangan, lengkap dengan catatan dan kurs MYR" width="720" height="1240" loading="lazy"></div>
-          <figcaption><b>Langsung masuk ke aplikasi pencatatan</b>Lengkap sama catatan merchant dan kursnya. Nominal sengaja aku blur.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="img/analisis-donut.jpg" alt="Diagram donat komposisi pengeluaran traveling" width="720" height="857" loading="lazy"></div>
-          <figcaption><b>Analisis pas traveling</b>Ke Malaysia kemarin, ketahuan porsi tiap pos pengeluaran.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="img/analisis-insight.jpg" alt="Penjelasan AI tentang pos pengeluaran yang dominan" width="720" height="1156" loading="lazy"></div>
-          <figcaption><b>Plus insight-nya</b>Mana yang wajar, mana yang bisa dihemat 😁</figcaption></figure>
-      </div>
-      <div class="gnav"><small>Screenshot asli dari HP-ku.</small><span><button type="button" id="prev" aria-label="Sebelumnya">‹</button><button type="button" id="next" aria-label="Berikutnya">›</button></span></div>
+<style>
+.hero{text-align:center;padding-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:22px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent);flex:none}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:15ch;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{margin:18px auto 0;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.micro li{display:flex;gap:6px;align-items:center}.micro .ic{width:16px;height:16px;color:var(--green)}
+.stage{position:relative;margin:44px auto 0;max-width:1000px;height:470px;border-radius:28px 28px 0 0;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--green) 16%,var(--wash)) 0%,var(--wash) 60%);overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.phone{background:#0f1f18;border-radius:34px;padding:8px;box-shadow:0 24px 50px rgba(15,31,24,.22)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px;background:#fff}
+.stage .phone{position:absolute;left:50%;top:44px;width:300px;transform:translateX(-50%)}
+.badge{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 12px 28px rgba(15,31,24,.12);text-align:left;line-height:1.3}
+.badge .dot{width:28px;height:28px;border-radius:9px;background:var(--wash);color:var(--gdeep);display:grid;place-items:center;flex:none}
+.badge .dot .ic{width:16px;height:16px}
+.badge small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.b1{left:calc(50% - 400px);top:90px}.b2{right:calc(50% - 410px);top:170px}.b3{left:calc(50% - 360px);top:300px}
+@media(max-width:820px){.stage{height:440px}.stage .phone{width:250px;top:88px}.b1{left:50%;top:18px;transform:translateX(-50%);white-space:nowrap}.b2{right:auto;left:50%;top:auto;bottom:18px;transform:translateX(-50%);white-space:nowrap}.b3{display:none}.badge{padding:8px 12px;font-size:13px}.badge small{font-size:12px}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <span class="pill"><span class="live"></span>Pre-order early bird dibuka<span class="dl" data-pre="· "></span></span>
+    <h1>Berhenti nyatet pengeluaran <em>manual.</em></h1>
+    <p class="lead">Tiap transaksi kecatat otomatis dan langsung masuk ke aplikasi pencatatanmu. Aku udah 7 tahun nyatet manual, sekarang tinggal lihat hasilnya.</p>
+    <div class="cta">
+      <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Amankan harga Rp49.000</a>
+      <a class="btn ghost" href="#hasil">Lihat hasilnya</a>
     </div>
-
-    <aside class="offer" aria-label="Harga pre-order">
-      <p class="olab">Harga early bird</p>
-      <div class="price"><b>Rp49.000</b><s>Rp79.000</s></div>
-      <p class="onote">Daftar sekarang gratis. Bayarnya nanti, pas tutorialnya udah jadi.</p>
-      <p class="dlbox">Sampai 12 Desember 2026 atau 10 orang pertama<span class="dl"></span></p>
-      <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#waGlyph"/></svg>Amankan harga Rp49.000</a>
-      <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garansi 7 hari uang kembali</p>
-    </aside>
+    <ul class="micro">
+      <li><svg class="ic"><use href="#i-check"/></svg>Daftar gratis, bayar pas udah jadi</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Garansi 7 hari uang kembali</li>
+    </ul>
+    <div class="stage" aria-label="Contoh rekap otomatis">
+      <div class="phone"><img src="img/rekap-harian.jpg" alt="Rekap pengeluaran yang berhasil dicatat AI, total Rp140.000" width="720" height="974"></div>
+      <div class="badge b1"><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><span>5 transaksi kecatat<small>tanpa ngetik satu pun</small></span></div>
+      <div class="badge b2"><span class="dot"><svg class="ic"><use href="#i-receipt"/></svg></span><span>Rp140.000 masuk<small>ke aplikasi pencatatan</small></span></div>
+      <div class="badge b3"><span class="dot"><svg class="ic"><use href="#i-shield"/></svg></span><span>Data nggak lengkap<small>otomatis disisihkan</small></span></div>
+    </div>
   </div>
 </header>
 
 <style>
-.pain{background:var(--card);border-bottom:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 56px;align-items:start}
-.pains{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pains li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:600}
-.pains li::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:#ff5a36;margin-bottom:12px}
-.story{font-size:17px;margin:16px 0 0;max-width:60ch}
-.story b{color:var(--deep)}
-@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.pains{grid-template-columns:minmax(0,1fr)}}
+.strip{border-block:1px solid var(--line);background:var(--mute);padding:18px max(5vw,16px)}
+.strip ul{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip li{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:600;font-size:15px}
+.strip .ic{color:var(--green)}
+@media(max-width:760px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li{justify-content:flex-start}}
 </style>
-<section class="band pain">
+<div class="strip"><ul>
+  <li><svg class="ic"><use href="#i-check"/></svg>Nggak install app baru</li>
+  <li><svg class="ic"><use href="#i-check"/></svg>Nggak perlu n8n</li>
+  <li><svg class="ic"><use href="#i-check"/></svg>Tools-nya gratis</li>
+  <li><svg class="ic"><use href="#i-check"/></svg>Non IT bisa</li>
+</ul></div>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:center}
+.feat+.feat{margin-top:clamp(56px,8vw,104px)}
+.feat.rev .ftext{order:2}
+.feat h2{font-size:clamp(28px,3.6vw,40px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.chips li{display:flex;align-items:center;gap:6px;background:var(--wash);color:var(--gdeep);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+.chips .ic{width:15px;height:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.stat b{display:block;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;white-space:nowrap}
+.stat span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.fvis{position:relative;height:460px;border-radius:28px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.fvis .phone{position:absolute;top:40px;width:270px;left:50%;transform:translateX(-50%)}
+.fvis.two .phone{width:230px}
+.fvis.two .p1{left:calc(50% - 125px)}.fvis.two .p2{left:calc(50% + 125px);top:80px}
+.note{position:absolute;left:16px;bottom:16px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--soft)}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat.rev .ftext{order:0}.fvis{height:400px}.fvis .phone{width:230px}.fvis.two .phone{width:170px}.fvis.two .p1{left:calc(50% - 84px)}.fvis.two .p2{left:calc(50% + 84px)}}
+@media(max-width:420px){.fvis.two .phone{width:150px}.fvis.two .p1{left:calc(50% - 76px)}.fvis.two .p2{left:calc(50% + 76px)}}
+@media(max-width:420px){.stats{grid-template-columns:minmax(0,1fr)}.stat b{display:inline;margin-right:8px}.stat span{display:inline}}
+</style>
+<section class="band" id="hasil">
+  <div class="wrap">
+    <div class="feat">
+      <div class="ftext">
+        <span class="eyebrow">Otomatis</span>
+        <h2>Langsung masuk ke aplikasi pencatatan.</h2>
+        <p class="lead">Lengkap sama catatan merchant, kurs, dan tag perjalanannya. Transaksi yang datanya nggak lengkap nggak dimasukin, jadi catatanmu tetap rapi. Kamu cukup cek yang disisihkan aja.</p>
+        <ul class="chips">
+          <li><svg class="ic"><use href="#i-check"/></svg>Catatan merchant</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Kurs MYR ikut kecatat</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Tag perjalanan</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="phone"><img src="img/app-records.jpg" alt="Daftar transaksi di aplikasi pencatat keuangan, lengkap dengan catatan dan kurs MYR" width="720" height="1240" loading="lazy"></div>
+        <span class="note">Screenshot asli. Nominal sengaja diblur.</span>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="ftext">
+        <span class="eyebrow">Analisis</span>
+        <h2>Ketahuan bocornya di mana.</h2>
+        <p class="lead">Datanya udah rapi, jadi tinggal minta AI ngebaca polanya. Ini contoh pas aku traveling ke Malaysia kemarin.</p>
+        <div class="stats">
+          <div class="stat"><b>55,17%</b><span>pesawat + hotel</span></div>
+          <div class="stat"><b>17,59%</b><span>makan dan minum</span></div>
+          <div class="stat"><b>15,83%</b><span>transportasi lokal</span></div>
+        </div>
+      </div>
+      <div class="fvis two">
+        <div class="phone p1"><img src="img/analisis-donut.jpg" alt="Diagram donat komposisi pengeluaran traveling" width="720" height="857" loading="lazy"></div>
+        <div class="phone p2"><img src="img/analisis-insight.jpg" alt="Penjelasan AI tentang pos pengeluaran yang dominan" width="720" height="1156" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vs{background:var(--mute);border-block:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.vcard{border-radius:22px;padding:26px;border:1px solid var(--line);background:var(--card)}
+.vcard h3{font-size:20px;margin-bottom:16px}
+.vcard ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vcard li{display:flex;gap:12px;align-items:flex-start}
+.vcard li .ic{width:24px;height:24px;padding:4px;border-radius:50%;margin-top:1px}
+.vcard.old li .ic{background:light-dark(#e6ebe8,#243229);color:var(--soft)}
+.vcard.old li{color:var(--soft)}
+.vcard.new{background:var(--green);border-color:var(--green);color:#fff}
+.vcard.new li .ic{background:rgba(255,255,255,.22);color:#fff}
+.quote{margin:28px 0 0;max-width:70ch;font-size:18px;font-weight:600}
+.quote span{color:var(--soft);font-weight:400;display:block;font-size:15px;margin-top:6px}
+@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vs">
+  <div class="wrap">
+    <span class="eyebrow">Sebelum dan sesudah</span>
+    <h2>Dulu vs sekarang.</h2>
+    <div class="vgrid">
+      <div class="vcard old">
+        <h3>Nyatet manual</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-x"/></svg>Buka aplikasi, ketik nominal, pilih kategori, tiap kali bayar</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Niatnya tiap hari, ujung-ujungnya lupa dan nyicil di akhir minggu</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Pas traveling, ngitung kurs satu-satu bikin males</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Akhir bulan saldo tipis, tapi nggak tahu bocornya di mana</li>
+        </ul>
+      </div>
+      <div class="vcard new">
+        <h3>Pakai workflow ini</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Transaksi kayak biasa, kecatat sendiri tiap hari</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Masuk ke aplikasi pencatatan, lengkap sama catatan dan kurs</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Yang datanya nggak lengkap disisihkan, catatan tetap rapi</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Minta AI baca polanya, langsung ketahuan pos yang boros</li>
+        </ul>
+      </div>
+    </div>
+    <p class="quote">"7 tahun aku tetap nyatet satu per satu, karena hasilnya enak: bisa monitor dan lacak riwayat pengeluaran dengan cepat. Yang nggak enak itu nyatetnya."<span>Krearive, pembuat tutorial ini</span></p>
+  </div>
+</section>
+
+<style>
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.acard{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.acard .mark{margin-bottom:14px}
+.acard h3{font-size:18px;margin-bottom:6px}
+.acard p{margin:0;color:var(--soft);font-size:15px}
+.not{margin:22px 0 0;color:var(--soft);font-size:15px}
+.not b{color:var(--ink)}
+@media(max-width:980px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.aud{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">Untuk siapa</span>
+    <h2>Cocok buat siapa?</h2>
+    <div class="aud">
+      <div class="acard"><span class="mark"><svg class="ic"><use href="#i-receipt"/></svg></span><h3>Yang males nyatet</h3><p>Pengen tahu uangnya lari ke mana, tapi nggak sanggup nyatet tiap hari.</p></div>
+      <div class="acard"><span class="mark"><svg class="ic"><use href="#i-check"/></svg></span><h3>Yang pernah nyerah</h3><p>Udah coba aplikasi budgeting, rajin dua minggu, habis itu ditinggal.</p></div>
+      <div class="acard"><span class="mark"><svg class="ic"><use href="#i-plus"/></svg></span><h3>Yang sering traveling</h3><p>Pusing ngitung kurs. Di sini kursnya ikut kecatat.</p></div>
+      <div class="acard"><span class="mark"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Yang bukan orang IT</h3><p>Nggak ada coding, nggak perlu n8n, nggak install aplikasi baru.</p></div>
+    </div>
+    <p class="not"><b>Kurang cocok</b> kalau kamu nyari aplikasi baru buat diinstall, atau berharap jadi hemat tanpa pernah lihat catatannya.</p>
+  </div>
+</section>
+
+<style>
+.price{background:var(--wash);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px 64px;align-items:center}
+.gbox{display:flex;gap:16px;align-items:flex-start;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gbox .mark{width:44px;height:44px;flex:none}
+.gbox b{display:block;font-size:17px}
+.gbox p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.pcard{background:var(--card);border:2px solid var(--green);border-radius:26px;padding:28px;box-shadow:0 24px 50px rgba(15,31,24,.10)}
+.ptag{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+.pname{font-weight:600;color:var(--soft);margin:14px 0 4px}
+.amt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.amt b{font-size:clamp(40px,5vw,52px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.amt s{color:var(--soft);font-size:18px;white-space:nowrap}
+.save{color:var(--gdeep);font-weight:800;font-size:15px;margin:6px 0 0}
+.dlbox{display:flex;gap:10px;align-items:center;background:var(--mute);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin:16px 0}
+.plist{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.plist li{display:flex;gap:10px;align-items:center}
+.plist .ic{color:var(--green);width:18px;height:18px}
+.pcard label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.pcard input{width:100%;font:16px "Plus Jakarta Sans",system-ui,sans-serif;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+.pcard .btn{width:100%}
+.pfoot{text-align:center;font-size:14px;color:var(--soft);margin:12px 0 0}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price" id="harga">
   <div class="wrap pgrid">
     <div>
-      <h2>Kenal rasanya?</h2>
-      <p class="story">Aku juga ngerasain. 7 tahun aku tetap nyatet pengeluaran satu per satu, karena hasilnya enak: bisa monitor dan lacak riwayat pengeluaran dengan cepat. Yang nggak enak itu nyatetnya. <b>Sampai akhirnya aku nemu workflow ini.</b></p>
+      <span class="eyebrow">Harga</span>
+      <h2>Bayar Rp0 hari ini.</h2>
+      <p class="lead">Daftar sekarang buat ngunci harga early bird. Bayarnya nanti, pas tutorialnya udah jadi. Kalau berubah pikiran, santai aja, nggak ada kewajiban.</p>
+      <div class="gbox"><span class="mark"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Garansi 7 hari uang kembali</b><p>Udah bayar, udah ngikutin tutorialnya, tapi caranya nggak jalan di HP-mu? Kabari aku dalam 7 hari setelah bayar. Uangmu balik 100%.</p></div></div>
     </div>
-    <ul class="pains">
-      <li>Niatnya nyatet tiap hari, ujung-ujungnya lupa terus nyicil ngingat-ingat di akhir minggu.</li>
-      <li>Akhir bulan saldo tipis, tapi nggak tahu bocornya di mana.</li>
-      <li>Udah install aplikasi budgeting, rajin dua minggu, habis itu ditinggal.</li>
-      <li>Pas traveling, ngitung kurs satu-satu bikin males nyatet.</li>
-    </ul>
-  </div>
-</section>
-
-<style>
-.get{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 56px;align-items:start}
-.res{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
-.res li{display:flex;gap:10px;align-items:flex-start;font-size:17px}
-.res li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px}
-.h2b{margin-top:36px}
-.list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
-.list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.list .ic{width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center}
-.list .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.list b{display:block;font-size:17px}
-.list span{color:var(--soft);font-size:15px}
-.need{margin-top:28px}
-.need h3{font-size:20px;margin:0 0 8px}
-.need ul{margin:0;padding-left:20px;color:var(--soft)}
-.need li{margin:4px 0}
-@media(max-width:860px){.get{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band">
-  <div class="wrap get">
-    <div>
-      <h2>Hasilnya buat kamu</h2>
-      <ul class="res">
-        <li>Tiap transaksi kecatat otomatis, tanpa perlu kamu review satu-satu.</li>
-        <li>Transaksi yang catatannya nggak lengkap nggak dimasukin, jadi data keuanganmu tetap rapi.</li>
-        <li>Riwayat pengeluaran rapi dan gampang dilacak kapan aja.</li>
-        <li>Langsung ketahuan pos mana yang boros, tanpa ngitung manual.</li>
-        <li>Pas traveling, kursnya ikut kecatat.</li>
+    <div class="pcard">
+      <span class="ptag">Early bird</span>
+      <p class="pname">Tutorial nyatet pengeluaran otomatis</p>
+      <div class="amt"><b>Rp49.000</b><s>Rp79.000</s></div>
+      <p class="save">Hemat Rp30.000</p>
+      <p class="dlbox"><span class="live"></span><span>Sampai 12 Desember 2026 atau 10 orang pertama<span class="dl" data-pre=" · "></span></span></p>
+      <ul class="plist">
+        <li><svg class="ic"><use href="#i-plus"/></svg>Ebook tutorial step by step</li>
+        <li><svg class="ic"><use href="#i-plus"/></svg>Template prompt siap copas</li>
+        <li><svg class="ic"><use href="#i-plus"/></svg>Bonus prompt analisis pengeluaran dan kurs</li>
+        <li><svg class="ic"><use href="#i-plus"/></svg>Garansi 7 hari uang kembali</li>
       </ul>
-
-      <h2 class="h2b">Yang kamu dapat</h2>
-      <ul class="list">
-        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h11a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h7M8 13h7"/></svg></span><div><b>Ebook tutorial step by step</b><span>Dari nol sampai rekapnya jalan otomatis tiap hari. Bahasa awam, tanpa coding.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><div><b>Template prompt siap copas</b><span>Tinggal tempel ke aplikasi AI kamu, nggak perlu nyusun dari awal.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Bonus: prompt analisis pengeluaran</b><span>Termasuk cek kurs pas traveling, kayak contoh Malaysia di atas.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Garansi 7 hari uang kembali</b><span>Kalau caranya nggak jalan di HP-mu, uangmu balik 100%.</span></div></li>
-      </ul>
-      <div class="need">
-        <h3>Yang kamu butuhin</h3>
-        <ul>
-          <li>HP yang biasa kamu pakai transaksi</li>
-          <li>Satu aplikasi AI yang udah kamu pakai, versi gratis cukup</li>
-          <li>Aplikasi pencatat keuangan. Aplikasi yang aku pakai 7 tahun ini aku kasih tahu di tutorial</li>
-        </ul>
-      </div>
-    </div>
-
-    <style>
-    .struk{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 22px 22px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;position:relative;box-shadow:0 12px 0 color-mix(in srgb,var(--green) 22%,transparent)}
-    @media(min-width:861px){.struk{position:sticky;top:24px}}
-    .struk::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--paper) 7.5px) 0 0/16px 10px repeat-x}
-    .struk h3{font-family:inherit;font-size:17px;text-align:center;margin:0 0 4px}
-    .struk .meta{text-align:center;color:var(--soft);font-size:13px;margin:0 0 16px}
-    .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
-    .row span:last-child{white-space:nowrap;text-align:right}
-    .dash{border-top:2px dashed var(--line);margin:10px 0}
-    .row.old span:last-child{text-decoration:line-through;color:var(--soft)}
-    .row.save span:last-child{color:var(--deep);font-weight:600}
-    .row.tot{font-weight:600;font-size:19px}
-    .row.tot span:last-child{color:var(--deep)}
-    .snote{font-size:14px;color:var(--soft);margin:12px 0 8px}
-    .sdl{font-size:14px;font-weight:600;background:var(--warn);border-radius:8px;padding:8px 10px;margin:0 0 16px}
-    .struk label{display:block;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:15px;margin-bottom:6px}
-    .struk input{width:100%;font:16px "Plus Jakarta Sans",system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
-    .struk .btn{width:100%;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-    .num{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;color:var(--soft);text-align:center;margin:10px 0 0}
-    </style>
-    <div class="struk" id="struk">
-      <h3>Struk pre-order</h3>
-      <p class="meta">Tutorial nyatet pengeluaran otomatis</p>
-      <div class="row"><span>Ebook step by step</span><span>✓</span></div>
-      <div class="row"><span>Template prompt</span><span>✓</span></div>
-      <div class="row"><span>Bonus analisis &amp; kurs</span><span>✓</span></div>
-      <div class="row"><span>Garansi 7 hari</span><span>✓</span></div>
-      <div class="dash"></div>
-      <div class="row old"><span>Harga normal</span><span>Rp79.000</span></div>
-      <div class="row"><span>Early bird</span><span>Rp49.000</span></div>
-      <div class="row save"><span>Kamu hemat</span><span>Rp30.000</span></div>
-      <div class="dash"></div>
-      <div class="row tot"><span>Bayar hari ini</span><span>Rp0</span></div>
-      <p class="snote">Bayar pas tutorialnya jadi. Kalau berubah pikiran, santai aja, nggak ada kewajiban.</p>
-      <p class="sdl">Early bird sampai 12 Desember 2026 atau 10 orang pertama<span class="dl"></span></p>
       <label for="nama">Nama kamu</label>
       <input id="nama" type="text" autocomplete="name" placeholder="Biar aku gampang nyatetnya">
-      <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#waGlyph"/></svg>Amankan harga Rp49.000</a>
-      <p class="num" id="num" hidden></p>
+      <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Amankan harga Rp49.000</a>
+      <p class="pfoot" id="num">Lewat WhatsApp, pesannya udah keisi otomatis.</p>
     </div>
   </div>
 </section>
 
 <style>
-.fit{background:var(--card);border-block:1px solid var(--line)}
-.fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
-.fcol{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
-.fcol h3{font-size:19px;margin:0 0 10px}
-.fcol ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.fcol li{display:flex;gap:10px;align-items:flex-start}
-.fcol li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
-.yes li::before{content:"✓";background:var(--green);color:#fff}
-.no li::before{content:"✕";background:light-dark(#e9ecea,#2a3a33);color:var(--soft)}
-.gbox{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;background:var(--bg);border:2px solid var(--green);border-radius:18px;padding:20px}
-.gbox svg{width:64px;height:64px;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.gbox b{display:block;font-size:19px}
-.gbox p{margin:4px 0 0;color:var(--soft)}
-@media(max-width:700px){.fgrid2{grid-template-columns:minmax(0,1fr)}.gbox{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band fit">
-  <div class="wrap">
-    <h2>Cocok buat siapa?</h2>
-    <div class="fgrid2">
-      <div class="fcol yes">
-        <h3>Cocok buat kamu yang</h3>
-        <ul>
-          <li>Pengen tahu uangnya lari ke mana, tapi males nyatet</li>
-          <li>Pernah nyerah pakai aplikasi budgeting</li>
-          <li>Sering traveling dan pusing sama kurs</li>
-          <li>Bukan orang IT dan nggak mau ribet setup</li>
-        </ul>
-      </div>
-      <div class="fcol no">
-        <h3>Kurang cocok kalau kamu</h3>
-        <ul>
-          <li>Nyari aplikasi baru buat diinstall</li>
-          <li>Belum mau mulai nyatet pengeluaran sama sekali</li>
-          <li>Berharap jadi hemat tanpa pernah lihat catatannya</li>
-        </ul>
-      </div>
-    </div>
-    <div class="gbox">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-      <div><b>Garansi 7 hari uang kembali</b><p>Udah bayar, udah ngikutin tutorialnya, tapi caranya nggak jalan di HP-mu? Kabari aku dalam 7 hari setelah bayar. Uangmu balik 100%, tanpa ribet.</p></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.hgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
-.steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0;display:grid;gap:18px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
-.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
-.steps b{display:block}
-.steps span{color:var(--soft)}
-.faq{margin:22px 0 0}
-.faq dt{font-weight:800;font-size:17px;margin-top:18px}
-.faq dt:first-child{margin-top:0}
-.faq dd{margin:4px 0 0;color:var(--soft)}
-@media(max-width:860px){.hgrid2{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:14px}
+.steps b{display:block;font-size:17px;line-height:1.3}
+.steps p{margin:6px 0 12px;color:var(--soft);font-size:15px}
+.steps .tag{display:inline-block;background:var(--wash);color:var(--gdeep);font-weight:600;font-size:13px;border-radius:999px;padding:4px 10px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band">
-  <div class="wrap hgrid2">
+  <div class="wrap">
+    <span class="eyebrow">Cara ikut</span>
+    <h2>Cuma empat langkah.</h2>
+    <ol class="steps">
+      <li><b>Klik tombol WhatsApp</b><p>Pesannya udah keisi otomatis, tinggal kirim.</p><span class="tag">Gratis</span></li>
+      <li><b>Namamu masuk daftar early bird</b><p>Aku catat. Yang ini masih manual, hehe.</p><span class="tag">Harga terkunci</span></li>
+      <li><b>Aku kabari pas tutorialnya jadi</b><p>Lewat WA, sekalian kirim link pembayarannya.</p><span class="tag">Lewat WA</span></li>
+      <li><b>Bayar, langsung dapat semuanya</b><p>Ebook, template prompt, dan bonusnya.</p><span class="tag">Garansi 7 hari</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--mute);border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:800;font-size:17px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{transition:transform .2s;color:var(--gdeep)}
+.qa[open] summary .ic{transform:rotate(45deg)}
+.qa p{margin:0 0 18px;color:var(--soft);max-width:62ch}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq">
+  <div class="wrap fgrid">
+    <div><span class="eyebrow">FAQ</span><h2>Yang sering ditanyain.</h2><p class="lead">Masih ada yang belum jelas? Tanya langsung aja lewat WA.</p></div>
     <div>
-      <h2>Cara ikut pre-order</h2>
-      <ol class="steps">
-        <li><div><b>Klik tombol WhatsApp</b><span>Pesannya udah keisi otomatis, tinggal kirim.</span></div></li>
-        <li><div><b>Namamu masuk daftar early bird</b><span>Aku catat manual. Yang ini belum otomatis 😁</span></div></li>
-        <li><div><b>Aku kabari pas tutorialnya jadi</b><span>Lewat WA, sekalian kirim link pembayarannya.</span></div></li>
-        <li><div><b>Bayar Rp49.000, langsung dapat semuanya</b><span>Ebook, template prompt, bonus, plus garansi 7 hari.</span></div></li>
-      </ol>
-    </div>
-    <div>
-      <h2>Pertanyaan yang sering muncul</h2>
-      <dl class="faq">
-        <dt>Harus bayar sekarang?</dt>
-        <dd>Nggak. Sekarang cuma daftar. Bayarnya nanti pas tutorialnya udah jadi.</dd>
-        <dt>Sampai kapan harga Rp49.000?</dt>
-        <dd>Sampai 12 Desember 2026 atau 10 orang pertama, mana yang duluan. Setelah itu harganya Rp79.000.</dd>
-        <dt>Masih perlu ngecek manual?</dt>
-        <dd>Nggak harus. Transaksi yang lengkap langsung masuk sendiri. Yang catatannya nggak lengkap otomatis nggak dimasukin, jadi kamu tinggal lengkapi yang itu aja.</dd>
-        <dt>Aku bukan orang IT, bisa ngikutin?</dt>
-        <dd>Bisa. Nggak ada coding, nggak perlu setup n8n, nggak perlu install aplikasi baru.</dd>
-        <dt>Gimana garansinya?</dt>
-        <dd>Kalau udah ngikutin tutorialnya tapi caranya nggak jalan di HP-mu, kabari aku dalam 7 hari setelah bayar. Uangmu aku kembalikan 100%.</dd>
-        <dt>Kalau udah daftar terus nggak jadi beli?</dt>
-        <dd>Nggak apa-apa. Pas aku kabari, cukup bilang nggak jadi.</dd>
-      </dl>
+      <details class="qa" open><summary>Harus bayar sekarang?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Nggak. Sekarang cuma daftar. Bayarnya nanti pas tutorialnya udah jadi.</p></details>
+      <details class="qa"><summary>Masih perlu ngecek manual?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Nggak harus. Transaksi yang lengkap langsung masuk sendiri. Yang catatannya nggak lengkap otomatis nggak dimasukin, jadi kamu tinggal lengkapi yang itu aja.</p></details>
+      <details class="qa"><summary>Sampai kapan harga Rp49.000?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Sampai 12 Desember 2026 atau 10 orang pertama, mana yang duluan. Setelah itu harganya Rp79.000.</p></details>
+      <details class="qa"><summary>Aku bukan orang IT, bisa ngikutin?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Bisa. Nggak ada coding, nggak perlu setup n8n, nggak perlu install aplikasi baru. Cukup satu aplikasi AI yang udah kamu pakai, versi gratis juga cukup.</p></details>
+      <details class="qa"><summary>Aplikasi pencatatannya apa?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Aplikasi yang aku pakai 7 tahun terakhir. Nama dan cara nyambunginnya aku jelasin lengkap di tutorial.</p></details>
+      <details class="qa"><summary>Gimana garansinya?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Kalau udah ngikutin tutorialnya tapi caranya nggak jalan di HP-mu, kabari aku dalam 7 hari setelah bayar. Uangmu aku kembalikan 100%.</p></details>
+      <details class="qa"><summary>Kalau udah daftar terus nggak jadi beli?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Nggak apa-apa. Pas aku kabari, cukup bilang nggak jadi.</p></details>
     </div>
   </div>
 </section>
 
 <style>
-.foot{background:var(--green);color:#fff}
-.fgrid{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.foot h2{color:#fff;font-size:clamp(26px,3vw,34px);max-width:22ch}
-.foot p{margin:6px 0 0;color:#f1fff8}
+.close{background:var(--green);color:#fff;text-align:center}
+.close h2{font-size:clamp(34px,5.4vw,58px);color:#fff;max-width:16ch;margin:0 auto}
+.close p{margin:16px auto 0;max-width:52ch;color:#e6fff3;font-size:17px}
+.close .btn{background:#fff;color:#007a4e;border-color:#fff;margin-top:28px}
+.foot{padding:26px max(5vw,16px);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;color:var(--soft);font-size:14px}
+.foot .logo{font-size:16px}.foot .mark{width:28px;height:28px}
 </style>
-<footer class="band foot">
-  <div class="wrap fgrid">
-    <div>
-      <h2>Capek nyatet manual? Yuk, otomatisin bareng.</h2>
-      <p>Dibuat oleh Krearive, dari pengalaman 7 tahun konsisten nyatet pengeluaran.</p>
-      <p class="fnum" id="fnum" hidden></p>
-    </div>
-    <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#waGlyph"/></svg>Amankan harga Rp49.000</a>
+<section class="band close">
+  <div class="wrap">
+    <h2>Capek nyatet manual? Yuk, otomatisin.</h2>
+    <p>Harga early bird Rp49.000 cuma buat 10 orang pertama, sampai 12 Desember 2026. Daftar gratis, bayar pas udah jadi.</p>
+    <a class="btn wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Amankan harga Rp49.000</a>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-receipt"/></svg></span>Krearive</a>
+    <span id="fnum">Dibuat dari pengalaman 7 tahun konsisten nyatet pengeluaran.</span>
+    <span>© 2026 Krearive</span>
   </div>
 </footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="waGlyph" fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></defs></svg>
 
 <script>
 {
@@ -347,32 +394,15 @@ h2{font-size:clamp(28px,3.4vw,40px)}
   };
   nama.addEventListener("input", build);
   build();
-  if (WA_NUMBER) {
-    const pretty = "WA: +62 " + WA_NUMBER.slice(2).replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3");
-    for (const id of ["num", "fnum"]) {
-      const el = document.getElementById(id);
-      el.textContent = pretty;
-      el.hidden = false;
-    }
-  }
+
+  const pretty = "+62 " + WA_NUMBER.slice(2).replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3");
+  document.getElementById("num").textContent = "Lewat WhatsApp " + pretty + ", pesannya udah keisi otomatis.";
+  document.getElementById("fnum").textContent = "WhatsApp " + pretty;
 
   const left = DEADLINE - new Date();
   const days = Math.ceil(left / 86400000);
-  const msg = left <= 0 ? ". Periode early bird udah selesai." : days <= 1 ? ". Hari ini terakhir!" : ". Tinggal " + days + " hari lagi.";
-  document.querySelectorAll(".dl").forEach(el => { el.textContent = msg; });
-
-  const shots = document.getElementById("shots");
-  const step = dir => {
-    const card = shots.querySelector(".shot");
-    const w = card ? card.getBoundingClientRect().width + 16 : 280;
-    shots.scrollBy({ left: dir * w, behavior: "smooth" });
-  };
-  document.getElementById("prev").addEventListener("click", () => step(-1));
-  document.getElementById("next").addEventListener("click", () => step(1));
-  shots.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-  });
+  const msg = left <= 0 ? "early bird udah tutup" : days <= 1 ? "hari terakhir" : "tinggal " + days + " hari";
+  document.querySelectorAll(".dl").forEach(el => { el.textContent = (el.dataset.pre || "") + msg; });
 }
 </script>
 </body>
